@@ -1,15 +1,21 @@
 const express = require("express")
 
 const app = express()
-const puerto = 3000
+const puerto = 3228
 
 app.use(express.text())
 
+app.get("/inicio", (req, res) => {
+  res.send("Una gran bienvenida a todos los maciceños. Este es un servidor Express para comunicación digital para la siembra responsable del agua.")
+})
 app.get("/", (req, res) => {
-  res.send("Bienvenida comunidad. Este es un servidor Express para comunicación digital responsable.")
+  res.send("cada uno de nosotros somos responsables del agua.")
+})
+app.get("/", (req, res) => {
+  res.send("Apoyemos los proyectos que sirven para todo nuestro territorio nacional.")
 })
 
-app.get("/campania", (req, res) => {
+app.get("/mision a cumplir", (req, res) => {
   res.send("Campaña: comunicación clara, convivencia digital y participación ciudadana.")
 })
 
@@ -31,7 +37,7 @@ app.use((req, res) => {
 })
 
 app.listen(puerto, () => {
-  console.log("Servidor Express funcionando en http://localhost:3000")
+  console.log("Servidor Express funcionando en http://localhost:" + puerto)
   console.log("Rutas disponibles:")
   console.log("GET  /")
   console.log("GET  /campania")
